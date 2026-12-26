@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://idaisei-apps.github.io/sitemap.xml

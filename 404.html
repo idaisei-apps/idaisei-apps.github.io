@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ページがありません | アプリ置き場</title><meta name="description" content="ページが見つかりませんでした。"><meta name="theme-color" content="#FFF5D4"><meta name="format-detection" content="telephone=no"><link rel="canonical" href="https://idaisei-apps.github.io/404.html"><meta property="og:site_name" content="アプリ置き場"><meta property="og:title" content="ページがありません | アプリ置き場"><meta property="og:description" content="ページが見つかりませんでした。"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://idaisei-apps.github.io/404.html"><meta property="og:image" content="https://idaisei-apps.github.io/img/og-site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/i-site.png"><link rel="stylesheet" href="style.css?v=k8"></head><body class="docpage" style="">
+<a class="skip" href="#main">本文へ</a><header class="top"><a class="logo" href="./"><img src="img/i-site.svg" width="34" height="34" alt="">アプリ置き場</a><nav aria-label="サイト"><a href="./#apps">アプリ一覧</a><a href="contact.html">問い合わせ</a></nav></header>
+<main id="main"><article class="doc"><h1>この棚は、<br>空でした。</h1><p>ページがなくなったか、住所が変わっています。</p><p><a class="btn" href="/./">アプリ一覧へ戻る</a></p></article></main><footer><p class="fl"><a href="./#apps">アプリ一覧</a><a href="contact.html">問い合わせ</a><a href="privacy.html">個人情報の扱い</a><a href="about.html">このサイトについて</a></p><p class="tm">© 2026 アプリ置き場</p></footer>
+<script>(()=>{const D=document,R=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(q,r=D)=>r.querySelector(q),$$=(q,r=D)=>[...r.querySelectorAll(q)];
+let hold=()=>{};const say=(s,t)=>{const h=$('.hint',s);if(h){h.textContent=t;h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')}};
+const show=(b,n)=>$$('img',b).forEach((m,i)=>m.classList.toggle('on',i===n));
+// 問題工房: 解く
+$$('.quiz').forEach(q=>{const s=q.closest('.slide'),m=$('.mk',q);let step=0;
+ const reset=()=>{step=0;show(q,0);m.hidden=true;m.setAttribute('aria-label','答え合わせ');m.classList.remove('nx');$$('.ch',q).forEach(c=>c.hidden=false)};
+ $$('.ch',q).forEach(c=>c.onclick=()=>{hold();if(c.dataset.c==='B'){step=1;show(q,1);m.hidden=false;say(s,'つぎは「答え合わせ」')}else{reset();c.classList.remove('no');void c.offsetWidth;c.classList.add('no');say(s,`${c.dataset.c}ではありません。もう一度`)}});
+ m.onclick=()=>{hold();if(step===1){step=2;show(q,2);m.classList.add('nx');m.setAttribute('aria-label','もう一度解く');$$('.ch',q).forEach(c=>c.hidden=true);say(s,'正解。根拠のページも開けます')}else{reset();say(s,'AからCのどれかを押す')}}});
+// 豆球: ひもを引く
+$$('.lamp').forEach(l=>{const s=l.closest('.slide'),c=$('.cord',l);let k=0;c.onclick=()=>{hold();if(k===1){k=2;c.setAttribute('aria-label','明かりをつける');say(s,'答えは「夢」。もう一度引くと朝です');return}l.classList.add('pull');setTimeout(()=>{l.classList.remove('pull');k=k?0:1;s.classList.toggle('dark',!!k);show(l,k);c.setAttribute('aria-label',k?'答えを聞く':'ひもを引く');say(s,k?'目を閉じてからでないと、見られないものは？':'ひもを引く')},R?0:170)}});
+// たぬき: 野菜を戻す
+$$('.shop').forEach(b=>{const s=b.closest('.slide'),v=$$('.veg',b);v.forEach(x=>x.onclick=()=>{hold();if(x.classList.contains('put'))return;x.classList.add('put');x.disabled=true;const A=b.parentNode.getBoundingClientRect(),n=v.filter(y=>{const q=y.getBoundingClientRect(),m=q.left+q.width/2;return !y.classList.contains('put')&&m>A.left&&m<A.right}).length;say(s,n?`あと${n}つ`:'片付きました。おつかれさまです')})});
+// Pulse: 輪をたたく。刻みの数＝1分の回数（アプリの輪と同じ決まり）
+$$('.ring').forEach(r=>{const s=r.closest('.slide'),g=$('g',r),b=$('b',r),l=$('small',r);let T=[],n=0,beat=0,tm;
+ const draw=(c,upto=c)=>{let h='';const wd=Math.max(2.2,2*Math.PI*142/c*.42);for(let i=0;i<c;i++){const a=i/c*2*Math.PI-Math.PI/2,o=i%8?180:192;h+=`<line x1="${(Math.cos(a)*142).toFixed(1)}" y1="${(Math.sin(a)*142).toFixed(1)}" x2="${(Math.cos(a)*o).toFixed(1)}" y2="${(Math.sin(a)*o).toFixed(1)}" stroke-width="${wd.toFixed(1)}"${i<upto?'':' opacity=".2"'}/>`}g.innerHTML=h};
+ const tick=()=>{const L=g.children;[...L].forEach(x=>x.classList.remove('hot'));for(let i=0;i<5;i++){const x=L[(beat-i+n*9)%n];if(x){x.classList.add('hot');x.style.setProperty('--o',1-i*.2)}}beat++};
+ const run=c=>{n=c;draw(c);beat=0;clearInterval(tm);if(!R)tm=setInterval(()=>{if(r.offsetParent&&r.closest('.on'))tick()},60000/c)};run(63);
+ r.onpointerdown=r.onkeydown=v=>{if(v.type==='keydown'&&(v.repeat||!/^(Enter| )$/.test(v.key)))return;if(v.type==='keydown')v.preventDefault();hold();const t=performance.now();if(T.length&&t-T[T.length-1]>2600)T=[];T.push(t);T=T.slice(-9);r.classList.remove('hit');void r.offsetWidth;r.classList.add('hit');clearInterval(tm);
+  if(T.length<5){draw(60,T.length*12);b.className='';b.textContent=T.length;l.textContent='回たたきました';say(s,`あと${5-T.length}回`)}
+  else{n=Math.max(30,Math.min(200,Math.round(60000*(T.length-1)/(T[T.length-1]-T[0]))));run(n);b.textContent=n;l.textContent='回／分の速さ';say(s,`1周が1分。刻みは${n}本になりました`)}}});
+// TAVI: 時計を進める
+$$('.road').forEach(d=>{const s=d.closest('.slide'),B=$$('.clock button',s);let n=0;const to=i=>{hold();n=i%B.length;show(d,n);B.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));say(s,B[n].dataset.t)};B.forEach((b,i)=>b.onclick=()=>to(i));$('.adv',d).onclick=()=>to(n+1)});
+// 広告の切り替え
+const st=$('.stage');if(st){const S=$$('.slide',st),T=$$('.tabs button',st),P=$('.play',st);let n=0,auto=!R,t=0,last=0,vis=true;const LEN=9000;
+ const set=a=>{auto=a;st.classList.toggle('auto',a);P.setAttribute('aria-label',a?'自動で切り替えるのを止める':'自動で切り替える')};
+ const go=i=>{i=(i+S.length)%S.length;if(i===n)return;const o=S[n],w=S[i];S.forEach(x=>x.classList.remove('was'));o.classList.add('was');o.classList.remove('on');o.inert=true;w.inert=false;if($('.veg.put',w)){$$('.veg',w).forEach(x=>{x.classList.remove('put');x.disabled=false});$('.hint',w).textContent='床の野菜を押す'}w.classList.add('on');T[n].setAttribute('aria-pressed','false');T[i].setAttribute('aria-pressed','true');T[n].style.setProperty('--p',0);n=i;t=0;const b=T[i],r=b.parentNode;r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:R?'auto':'smooth'})};
+ hold=()=>set(false);T.forEach((b,i)=>b.onclick=()=>{hold();go(i)});P.onclick=()=>set(!auto);
+ let x0=null,y0;st.addEventListener('pointerdown',v=>{x0=v.clientX;y0=v.clientY});st.addEventListener('pointercancel',()=>x0=null);st.addEventListener('pointerup',v=>{if(x0===null||v.target.closest('.bar,.ring'))return;const d=v.clientX-x0;if(Math.abs(d)>60&&Math.abs(d)>1.5*Math.abs(v.clientY-y0)){hold();go(n+(d<0?1:-1))}x0=null});
+ st.addEventListener('focusin',v=>{if(v.target.matches(':focus-visible')&&v.target!==P)hold()});
+ new IntersectionObserver(v=>vis=v[0].isIntersecting,{threshold:.5}).observe(st);
+ set(auto);const f=k=>{const d=Math.min(60,k-last);last=k;if(auto&&vis){t+=d;T[n].style.setProperty('--p',Math.min(1,t/LEN));if(t>=LEN)go(n+1)}requestAnimationFrame(f)};requestAnimationFrame(f) // index.html#pulse のように開くと、その広告から始まる
+ const jump=()=>{const i=S.findIndex(x=>x.classList.contains(location.hash.slice(1)||'-'));if(i>=0){hold();go(i);scrollTo(0,0)}};jump();addEventListener('hashchange',jump);
+}
+$$('.filter button').forEach((b,i,L)=>b.onclick=()=>{L.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.grp').forEach(g=>g.hidden=i>0&&g.dataset.k!==b.textContent)});
+})()
+{const d=document.getElementById('big');if(d){document.querySelectorAll('.zm').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img'),g=d.querySelector('img');g.src=i.src;g.alt=i.alt;d.showModal()}));d.addEventListener('click',()=>d.close())}}
+</script></body></html>
